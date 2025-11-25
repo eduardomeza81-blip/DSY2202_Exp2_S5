@@ -1,0 +1,17 @@
+<section class="container">
+  <p>
+    Bienvenido a <strong>Ludomanía</strong>. Explora nuestro catálogo de juegos 
+    por categoría y revisa el detalle de cada juego.
+  </p>
+
+  <section class="grid">
+    <article class="card" *ngFor="let cat of categorias">
+      <img [src]="cat.imagen" [alt]="cat.titulo">
+      <div class="content">
+        <h3>{{ cat.titulo }}</h3>
+        <p>{{ cat.descripcion }}</p>
+        <a class="btn" [routerLink]="['/categoria', cat.id]">Ver {{ cat.titulo }}</a>
+      </div>
+    </article>
+  </section>
+</section>

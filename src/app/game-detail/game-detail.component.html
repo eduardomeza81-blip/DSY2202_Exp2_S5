@@ -1,0 +1,30 @@
+<section class="container" *ngIf="juego">
+  <p>
+    <a class="btn btn-sm btn-outline-light mb-3" (click)="volverCategoria()">
+      ← Volver a {{ categoriaLabel }}
+    </a>
+  </p>
+
+  <div class="grid">
+    <article class="card">
+      <img [src]="juego.imagen" [alt]="juego.nombre">
+      <div class="content">
+        <h2>{{ juego.nombre }}</h2>
+        <p class="text-muted">{{ categoriaLabel }}</p>
+        <p>{{ juego.descripcion }}</p>
+        <p><strong>Precio:</strong> ${{ juego.precio | number:'1.0-0' }} CLP</p>
+        <p>
+          <span class="badge" [ngClass]="{'badge--no': !juego.tieneDescuento}">
+            {{ juego.tieneDescuento ? 'Con descuento' : 'Sin descuento' }}
+          </span>
+        </p>
+        <p class="small">
+          Paso de datos en Angular, este componente recibe el
+          <code>id</code> del juego desde la ruta (<code>/juego/:id</code>),
+          busca la información en un arreglo estático en <code>juegos-data.ts</code> y
+          la muestra de forma dinámica sin crear un HTML por producto.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>

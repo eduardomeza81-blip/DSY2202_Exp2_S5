@@ -1,0 +1,13 @@
+.card-body p code {
+  color: #2482e0;              /* texto claro */
+  background-color: transparent;
+  padding: 0;
+}
+input.form-control {
+  color: #000 !important;      /* Texto negro */
+  background-color: #ffffff;   /* Fondo blanco */
+}
+
+input.form-control::placeholder {
+  color: #666 !important;      /* Color del placeholder */
+}

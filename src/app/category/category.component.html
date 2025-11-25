@@ -1,0 +1,21 @@
+<section class="container">
+  <h2>{{ categoriaLabel }} — Ludomanía</h2>
+  <p>Selecciona un juego para conocer más detalles.</p>
+
+  <section class="grid">
+    <article class="card" *ngFor="let juego of juegos">
+      <img [src]="juego.imagen" [alt]="juego.nombre">
+      <div class="content">
+        <h3>{{ juego.nombre }}</h3>
+        <p>{{ juego.descripcion }}</p>
+        <p><strong>Precio:</strong> ${{ juego.precio | number:'1.0-0' }} CLP</p>
+        <p>
+          <span class="badge" [ngClass]="{'badge--no': !juego.tieneDescuento}">
+            {{ juego.tieneDescuento ? 'Con descuento' : 'Sin descuento' }}
+          </span>
+        </p>
+        <a class="btn" [routerLink]="['/juego', juego.id]">Ver detalle</a>
+      </div>
+    </article>
+  </section>
+</section>

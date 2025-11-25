@@ -1,0 +1,156 @@
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 mb-3">Registro de compradores de Ludomaniacos</h1>
+          <p class="text-muted small">
+            Formulario implementado con formularios reactivos (<code>FormGroup</code>) y validaciones.
+          </p>
+
+          <form [formGroup]="registroForm" (ngSubmit)="onSubmit()" novalidate>
+            <div class="row g-3">
+
+              <!-- Nombre completo -->
+              <div class="col-12">
+                <label class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" formControlName="nombreCompleto">
+                <div class="text-danger small" *ngIf="enviado && f['nombreCompleto'].errors">
+                  El nombre completo es obligatorio.
+                </div>
+              </div>
+
+              <!-- Correo -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" formControlName="correo">
+                <div class="text-danger small" *ngIf="enviado && f['correo'].errors">
+                  <span *ngIf="f['correo'].errors?.['required']">El correo es obligatorio.</span>
+                  <span *ngIf="f['correo'].errors?.['email']">Debe ingresar un correo válido.</span>
+                </div>
+              </div>
+
+              <!-- Teléfono -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" formControlName="telefono">
+                <div class="text-danger small" *ngIf="enviado && f['telefono'].errors">
+                  El teléfono es obligatorio.
+                </div>
+              </div>
+
+              <!-- Comuna -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Comuna</label>
+                <input type="text" class="form-control" formControlName="comuna">
+                <div class="text-danger small" *ngIf="enviado && f['comuna'].errors">
+                  La comuna es obligatoria.
+                </div>
+              </div>
+
+              <!-- Región -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Región</label>
+                <select class="form-select" formControlName="region">
+                  <option value="">Selecciona una región</option>
+                  <option *ngFor="let r of regiones" [value]="r">{{ r }}</option>
+                </select>
+                <div class="text-danger small" *ngIf="enviado && f['region'].errors">
+                  La región es obligatoria.
+                </div>
+              </div>
+
+              <!-- Dirección de despacho (opcional) -->
+              <div class="col-12">
+                <label class="form-label">Dirección de despacho (opcional)</label>
+                <input type="text" class="form-control" formControlName="direccionDespacho">
+              </div>
+
+              <!-- Juego favorito -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Juego favorito</label>
+                <select class="form-select" formControlName="juegoFavorito">
+                  <option value="">Selecciona un juego</option>
+                  <option *ngFor="let j of juegosFavoritos" [value]="j">{{ j }}</option>
+                </select>
+                <div class="text-danger small" *ngIf="enviado && f['juegoFavorito'].errors">
+                  El juego favorito es obligatorio.
+                </div>
+              </div>
+
+              <!-- Fecha de nacimiento -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Fecha de nacimiento (mayor a 13 años)</label>
+                <input type="date" class="form-control" formControlName="fechaNac">
+                <div class="text-danger small" *ngIf="enviado && f['fechaNac'].errors">
+                  <span *ngIf="f['fechaNac'].errors?.['required']">
+                    La fecha de nacimiento es obligatoria.
+                  </span>
+                  <span *ngIf="f['fechaNac'].errors?.['minAge']">
+                    Debes tener al menos 13 años para registrarte.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Password -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Contraseña</label>
+                <input type="password" class="form-control" formControlName="password">
+                <div class="text-danger small" *ngIf="enviado && f['password'].errors">
+                  <span *ngIf="f['password'].errors?.['required']">
+                    La contraseña es obligatoria.
+                  </span>
+                  <span *ngIf="f['password'].errors?.['pattern']">
+                    La contraseña debe tener entre 6 y 18 caracteres, incluir al menos una mayúscula y un número.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Confirmar Password -->
+              <div class="col-12 col-md-6">
+                <label class="form-label">Confirmar contraseña</label>
+                <input type="password" class="form-control" formControlName="confirmarPassword">
+                <div class="text-danger small"
+                     *ngIf="enviado && (f['confirmarPassword'].errors || registroForm.errors?.['passwordsMismatch'])">
+                  <span *ngIf="f['confirmarPassword'].errors?.['required']">
+                    Debes confirmar la contraseña.
+                  </span>
+                  <span *ngIf="registroForm.errors?.['passwordsMismatch']">
+                    Las contraseñas no coinciden.
+                  </span>
+                </div>
+              </div>
+
+              <!-- Acepta novedades -->
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="aceptaNovedades"
+                         formControlName="aceptaNovedades">
+                  <label class="form-check-label" for="aceptaNovedades">
+                    Acepto recibir novedades y ofertas de Ludomanía.
+                  </label>
+                </div>
+              </div>
+
+              <!-- Botones -->
+              <div class="col-12 d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary" [disabled]="registroForm.invalid">
+                  Enviar
+                </button>
+                <button type="button" class="btn btn-outline-secondary" (click)="onReset()">
+                  Limpiar
+                </button>
+              </div>
+
+            </div>
+          </form>
+
+          <div class="alert alert-success mt-3" *ngIf="enviado && registroForm.valid">
+            Gracias {{ registroForm.value.nombreCompleto || 'visitante' }}. Tu registro fue recibido
+            de forma simulada.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

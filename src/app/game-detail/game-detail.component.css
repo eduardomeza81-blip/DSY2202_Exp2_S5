@@ -1,0 +1,7 @@
+h1, h2, h3 {
+  color: #ffffff !important;
+}
+
+p, span, div {
+  color: #e2e8f0 !important; /* gris claro */
+}
